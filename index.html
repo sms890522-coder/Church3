@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하늘샘교회</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #6f6f6f;
+      --soft: #f7f3ec;
+      --cream: #fffaf1;
+      --green: #23483b;
+      --green2: #6d927f;
+      --gold: #d7a84f;
+      --white: #ffffff;
+      --line: rgba(23,23,23,.12);
+      --shadow: 0 24px 70px rgba(35, 72, 59, .16);
+      --radius: 30px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Pretendard, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 24px;
+    }
+
+    .nav {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      height: 68px;
+      border-radius: 22px;
+      background: rgba(255, 250, 241, .82);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 16px 40px rgba(35,72,59,.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px 0 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      font-size: 21px;
+      color: var(--green);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--cream);
+      background: var(--green);
+      font-weight: 900;
+    }
+
+    .menu {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      color: #3d3d3d;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .menu a {
+      padding: 11px 12px;
+      border-radius: 999px;
+      transition: .25s;
+    }
+
+    .menu a:hover {
+      background: rgba(35,72,59,.09);
+      color: var(--green);
+    }
+
+    .hamburger {
+      display: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      padding: 11px 15px;
+      font-weight: 900;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 130px 24px 70px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr .88fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      min-height: 620px;
+      border-radius: 44px;
+      padding: 58px;
+      background:
+        linear-gradient(135deg, rgba(255,250,241,.9), rgba(247,243,236,.84)),
+        url("https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1400&q=80") center/cover;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      right: -120px;
+      bottom: -120px;
+      background: rgba(215,168,79,.24);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.9);
+      font-weight: 900;
+      color: var(--green);
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 28px 0 22px;
+      max-width: 760px;
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: .98;
+      letter-spacing: -0.085em;
+      color: var(--green);
+    }
+
+    .hero-copy p {
+      max-width: 580px;
+      margin: 0;
+      color: #4e574f;
+      font-size: 19px;
+      line-height: 1.82;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      transition: .25s;
+      border: 1px solid transparent;
+    }
+
+    .btn.dark {
+      background: var(--green);
+      color: white;
+      box-shadow: 0 16px 32px rgba(35,72,59,.24);
+    }
+
+    .btn.light {
+      background: rgba(255,255,255,.72);
+      border-color: rgba(35,72,59,.12);
+      color: var(--green);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 18px;
+    }
+
+    .service-card {
+      border-radius: 38px;
+      padding: 34px;
+      background: var(--green);
+      color: white;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card h2 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.08;
+      letter-spacing: -0.065em;
+    }
+
+    .service-time {
+      margin-top: 54px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .service-time div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      font-weight: 700;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .mini {
+      min-height: 210px;
+      border-radius: 34px;
+      padding: 28px;
+      background: white;
+      box-shadow: 0 18px 50px rgba(35,72,59,.1);
+      border: 1px solid rgba(35,72,59,.07);
+      transition: .25s;
+    }
+
+    .mini:hover {
+      transform: translateY(-8px);
+    }
+
+    .mini strong {
+      display: block;
+      color: var(--green);
+      font-size: 24px;
+      letter-spacing: -0.055em;
+      margin-bottom: 12px;
+    }
+
+    .mini span {
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    section {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 92px 0;
+    }
+
+    .section-title {
+      margin-bottom: 34px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 30px;
+      align-items: end;
+    }
+
+    .label {
+      color: var(--gold);
+      font-weight: 900;
+      letter-spacing: .12em;
+      font-size: 13px;
+    }
+
+    .section-title h2 {
+      margin: 8px 0 0;
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -0.075em;
+      color: var(--green);
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .story-card {
+      position: relative;
+      min-height: 360px;
+      border-radius: 36px;
+      overflow: hidden;
+      padding: 30px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      background: #111;
+      box-shadow: var(--shadow);
+    }
+
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(0,0,0,.72));
+      z-index: 1;
+    }
+
+    .story-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .story-card:nth-child(1) {
+      background: url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80") center/cover;
+    }
+
+    .story-card:nth-child(2) {
+      background: url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80") center/cover;
+    }
+
+    .story-card:nth-child(3) {
+      background: url("https://images.unsplash.com/photo-1478147427282-58a87a120781?auto=format&fit=crop&w=900&q=80") center/cover;
+    }
+
+    .story-card h3 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      letter-spacing: -0.06em;
+    }
+
+    .story-card p {
+      margin: 0;
+      line-height: 1.65;
+      color: rgba(255,255,255,.82);
+    }
+
+    .pastor-box {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .pastor-img {
+      border-radius: 42px;
+      min-height: 520px;
+      background:
+        linear-gradient(180deg, rgba(35,72,59,.05), rgba(35,72,59,.1)),
+        url("https://images.unsplash.com/photo-1532635241-17e820acc59f?auto=format&fit=crop&w=1000&q=80") center/cover;
+      box-shadow: var(--shadow);
+    }
+
+    .pastor-message {
+      border-radius: 42px;
+      background: white;
+      padding: 48px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(35,72,59,.08);
+    }
+
+    .pastor-message h2 {
+      margin: 8px 0 22px;
+      color: var(--green);
+      font-size: clamp(34px, 5vw, 56px);
+      letter-spacing: -0.075em;
+      line-height: 1.06;
+    }
+
+    .pastor-message p {
+      color: var(--muted);
+      line-height: 1.92;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .signature {
+      margin-top: 28px;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--green);
+    }
+
+    .worship-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .worship-item {
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      gap: 22px;
+      align-items: center;
+      padding: 24px;
+      background: white;
+      border: 1px solid rgba(35,72,59,.08);
+      border-radius: 28px;
+      box-shadow: 0 14px 38px rgba(35,72,59,.08);
+      transition: .25s;
+    }
+
+    .worship-item:hover {
+      transform: scale(1.015);
+    }
+
+    .day {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: var(--soft);
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .worship-item h3 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      letter-spacing: -0.045em;
+    }
+
+    .worship-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .time {
+      color: var(--green);
+      font-weight: 900;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .7fr;
+      gap: 20px;
+    }
+
+    .youtube {
+      aspect-ratio: 16 / 9;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: var(--shadow);
+    }
+
+    .youtube iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .notice-card {
+      background: var(--green);
+      color: white;
+      border-radius: 38px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .notice-card h3 {
+      margin: 0 0 20px;
+      font-size: 32px;
+      letter-spacing: -0.06em;
+    }
+
+    .notice-card a {
+      display: block;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.88);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .location-box {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 20px;
+    }
+
+    .map {
+      min-height: 420px;
+      border-radius: 38px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #ddd;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .info {
+      border-radius: 38px;
+      padding: 36px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .info h3 {
+      margin: 0 0 18px;
+      font-size: 32px;
+      color: var(--green);
+      letter-spacing: -0.06em;
+    }
+
+    .info p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    footer {
+      margin-top: 80px;
+      padding: 54px 24px;
+      background: var(--green);
+      color: rgba(255,255,255,.78);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    footer strong {
+      color: white;
+      font-size: 22px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: .75s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 950px) {
+      .menu {
+        display: none;
+        position: absolute;
+        top: 92px;
+        left: 24px;
+        right: 24px;
+        flex-direction: column;
+        padding: 14px;
+        background: rgba(255,250,241,.96);
+        border-radius: 26px;
+        box-shadow: var(--shadow);
+      }
+
+      .menu.open { display: flex; }
+      .menu a { width: 100%; text-align: center; }
+      .hamburger { display: block; }
+
+      .hero-wrap,
+      .section-title,
+      .pastor-box,
+      .media-grid,
+      .location-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        min-height: auto;
+        padding: 42px 28px;
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 12px; }
+      .nav { height: 62px; }
+      .brand { font-size: 18px; }
+      .hero { padding: 105px 16px 50px; }
+      h1 { font-size: 48px; }
+      .hero-copy p { font-size: 16px; }
+      section { padding: 66px 0; }
+      .mini-grid { grid-template-columns: 1fr; }
+      .worship-item {
+        grid-template-columns: 1fr;
+      }
+      .time {
+        font-size: 17px;
+      }
+      .pastor-message,
+      .info,
+      .notice-card {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">十</span>
+        하늘샘교회
+      </a>
+
+      <div class="menu" id="menu">
+        <a href="#about">교회소개</a>
+        <a href="#vision">교회비전</a>
+        <a href="#pastor">담임목사 인사말</a>
+        <a href="#worship">예배안내</a>
+        <a href="#youtube">교회유튜브</a>
+        <a href="#notice">공지사항</a>
+        <a href="#location">오시는 길</a>
+      </div>
+
+      <button class="hamburger" onclick="toggleMenu()">메뉴</button>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-wrap">
+      <div class="hero-copy reveal">
+        <span class="kicker">Worship · Community · Mission</span>
+        <h1>삶의 자리에서<br>하나님 나라를<br>살아내는 교회</h1>
+        <p>
+          하늘샘교회는 말씀과 예배 안에서 회복되고,
+          사랑의 공동체 안에서 자라며,
+          세상을 향해 복음의 빛을 흘려보내는 교회입니다.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn dark" href="#worship">예배 시간 확인</a>
+          <a class="btn light" href="#location">처음 오셨나요?</a>
+        </div>
+      </div>
+
+      <div class="hero-panel reveal">
+        <div class="service-card">
+          <div>
+            <span class="kicker">이번 주 예배</span>
+            <h2>주일예배<br>오전 11:00</h2>
+          </div>
+
+          <div class="service-time">
+            <div><span>장소</span><b>본당 2층</b></div>
+            <div><span>설교</span><b>은혜로 사는 삶</b></div>
+            <div><span>본문</span><b>에베소서 2:8-10</b></div>
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <a class="mini" href="#youtube">
+            <strong>온라인 예배</strong>
+            <span>설교와 찬양을 유튜브로 다시 볼 수 있습니다.</span>
+          </a>
+          <a class="mini" href="#notice">
+            <strong>새소식</strong>
+            <span>교회 행사와 모임 소식을 확인하세요.</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="about" class="reveal">
+    <div class="section-title">
+      <div>
+        <div class="label">ABOUT</div>
+        <h2>처음 온 사람도<br>편안한 공동체</h2>
+      </div>
+      <p>
+        하늘샘교회는 누군가에게 보여주기 위한 종교 공간이 아니라,
+        지친 삶이 숨을 고르고 다시 믿음으로 걸어갈 힘을 얻는 공동체입니다.
+      </p>
+    </div>
+
+    <div class="story">
+      <div class="story-card">
+        <h3>환대</h3>
+        <p>처음 오신 분도 어색하지 않게 머물 수 있는 따뜻한 교회입니다.</p>
+      </div>
+      <div class="story-card">
+        <h3>말씀</h3>
+        <p>성경의 진리가 오늘의 삶에 실제적인 방향이 되도록 돕습니다.</p>
+      </div>
+      <div class="story-card">
+        <h3>동행</h3>
+        <p>혼자 걷지 않고 서로의 삶을 위해 기도하며 함께 성장합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" class="reveal">
+    <div class="section-title">
+      <div>
+        <div class="label">VISION</div>
+        <h2>우리가 꿈꾸는 교회</h2>
+      </div>
+      <p>
+        예배의 감격, 가정의 회복, 다음세대의 성장,
+        지역사회를 향한 섬김이 균형 있게 흐르는 교회를 세워갑니다.
+      </p>
+    </div>
+
+    <div class="mini-grid">
+      <div class="mini">
+        <strong>예배가 살아있는 교회</strong>
+        <span>하나님의 임재를 사모하며 진심으로 예배합니다.</span>
+      </div>
+      <div class="mini">
+        <strong>가정을 세우는 교회</strong>
+        <span>부부, 부모, 자녀가 복음 안에서 회복되도록 돕습니다.</span>
+      </div>
+      <div class="mini">
+        <strong>다음세대를 키우는 교회</strong>
+        <span>아이들과 청년들이 믿음의 정체성을 갖도록 양육합니다.</span>
+      </div>
+      <div class="mini">
+        <strong>지역을 섬기는 교회</strong>
+        <span>이웃의 필요를 살피고 사랑으로 도시를 섬깁니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pastor" class="reveal">
+    <div class="pastor-box">
+      <div class="pastor-img"></div>
+
+      <div class="pastor-message">
+        <div class="label">PASTOR</div>
+        <h2>담임목사 인사말</h2>
+        <p>
+          하늘샘교회를 방문해주신 여러분을 진심으로 환영합니다.
+          교회는 완벽한 사람들이 모이는 곳이 아니라,
+          하나님의 은혜가 필요한 사람들이 함께 주님을 바라보는 곳입니다.
+        </p>
+        <p>
+          이곳에서 예배의 기쁨을 회복하고,
+          말씀 안에서 삶의 방향을 발견하며,
+          사랑의 공동체 안에서 다시 일어나는 은혜를 경험하시길 축복합니다.
+        </p>
+        <div class="signature">담임목사 김하늘</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="worship" class="reveal">
+    <div class="section-title">
+      <div>
+        <div class="label">WORSHIP</div>
+        <h2>예배안내</h2>
+      </div>
+      <p>
+        모든 예배는 누구에게나 열려 있습니다.
+        처음 방문하시는 분들도 편안하게 함께하실 수 있습니다.
+      </p>
+    </div>
+
+    <div class="worship-list">
+      <div class="worship-item">
+        <div class="day">SUN</div>
+        <div>
+          <h3>주일 1부 예배</h3>
+          <p>조용하고 깊이 있는 주일 아침 예배</p>
+        </div>
+        <div class="time">오전 9:00</div>
+      </div>
+
+      <div class="worship-item">
+        <div class="day">SUN</div>
+        <div>
+          <h3>주일 2부 예배</h3>
+          <p>전 세대가 함께 드리는 주일 공동체 예배</p>
+        </div>
+        <div class="time">오전 11:00</div>
+      </div>
+
+      <div class="worship-item">
+        <div class="day">WED</div>
+        <div>
+          <h3>수요기도회</h3>
+          <p>말씀과 기도로 한 주의 중심을 세우는 시간</p>
+        </div>
+        <div class="time">오후 7:30</div>
+      </div>
+
+      <div class="worship-item">
+        <div class="day">DAWN</div>
+        <div>
+          <h3>새벽기도회</h3>
+          <p>하루의 시작을 하나님께 올려드리는 기도회</p>
+        </div>
+        <div class="time">화-금 오전 5:30</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="youtube" class="reveal">
+    <div class="section-title">
+      <div>
+        <div class="label">YOUTUBE</div>
+        <h2>교회유튜브</h2>
+      </div>
+      <p>
+        주일설교, 찬양, 특별집회 영상을 온라인으로 함께하실 수 있습니다.
+      </p>
+    </div>
+
+    <div class="media-grid">
+      <div class="youtube">
+        <iframe
+          src="https://www.youtube.com/embed/live_stream?channel=UC_x5XG1OV2P6uZZ5FSM9Ttw"
+          title="교회 유튜브"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="notice-card" id="notice">
+        <h3>공지사항</h3>
+        <a href="#">새가족 환영 모임 안내</a>
+        <a href="#">다음세대 여름수련회 신청</a>
+        <a href="#">주일 차량 운행 시간 변경</a>
+        <a href="#">금요기도회 특별집회</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="location" class="reveal">
+    <div class="section-title">
+      <div>
+        <div class="label">LOCATION</div>
+        <h2>오시는 길</h2>
+      </div>
+      <p>
+        서울특별시 은평구 은혜로 123  
+        처음 방문하시는 분은 안내팀이 친절히 도와드립니다.
+      </p>
+    </div>
+
+    <div class="location-box">
+      <div class="map">
+        <iframe
+          src="https://maps.google.com/maps?q=Seoul%20Korea&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="info">
+        <h3>하늘샘교회</h3>
+        <p>
+          주소: 서울특별시 은평구 은혜로 123<br>
+          전화: 02-123-4567<br>
+          이메일: church@example.com
+        </p>
+        <a class="btn dark" href="#worship">예배 시간 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>하늘샘교회</strong><br>
+    Seoul, Korea · Worship Every Sunday<br>
+    Copyright © 2026 Haneulsaem Church. All rights reserved.
+  </footer>
+
+  <script>
+    const menu = document.getElementById("menu");
+
+    function toggleMenu() {
+      menu.classList.toggle("open");
+    }
+
+    document.querySelectorAll(".menu a").forEach(link => {
+      link.addEventListener("click", () => menu.classList.remove("open"));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
